@@ -1,0 +1,734 @@
+.nav-ul {
+  display: flex;
+  align-items: center;
+  list-style-type: none; /* Removes bullet points */
+  gap: 20px;
+  font-size: 20px;
+  font-weight: bolder;
+  overflow: hidden;
+  margin: 0;
+  padding-left: 60px;
+  padding-top: 20px;
+}
+
+/* Target the anchor links directly for styling */
+.nav-links a {
+  color: black; /* This should now work */
+  text-decoration: none; /* Removes the default underline from links */
+}
+
+.navwrapper {
+  display: flex;
+  flex-direction: row;
+  z-index: 1000px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  text-decoration: none;
+  padding-left: 10px;
+  background-color: white;
+  width: 100%;
+}
+
+.nav-links a:hover {
+  text-decoration: none; /* keeps underline removed on hover */
+  color: rgb(77, 172, 203);
+}
+
+.search-icon-link {
+  /* Container styles */
+  display: inline-flex; /*flexbox to center the icon */
+  justify-content: center;
+  align-items: center;
+  width: 50px; /* Set the size of the circular area */
+  height: 50px;
+  background-color: rgb(245, 245, 102); /* Yellow background color */
+  border-radius: 50%; /* Makes the container circular */
+  color: white; /* Icon color */
+  text-decoration: none; /* Remove default link underline */
+  cursor: pointer; /* Change cursor to a pointer to indicate clickability */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Optional: add a subtle shadow */
+  transition: background-color 0.3s; /* Smooth transition for hover effect */
+}
+
+.search-icon-link:hover {
+  background-color: rgb(16, 16, 93); /* Slightly darker yellow on hover */
+}
+
+.search-icon-link i {
+  font-size: 20px; /* Adjust icon size */
+  color: white; /* Icon color */
+}
+
+/* Import Font Awesome for the search icon */
+@import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css");
+
+.search-container {
+  display: flex; /* Arrange input and button side-by-side */
+  align-items: center; /* Vertically align items */
+  border: 1px solid #ccc;
+  border-radius: 25px; /* Rounded container */
+  overflow: hidden; /* Hide anything outside the container */
+  width: 300px; /* Adjust as needed */
+}
+
+#search-bar {
+  flex-grow: 1; /* Allow input to take up available space */
+  border: none;
+  padding: 10px 15px;
+  outline: none; /* Remove default focus outline */
+  font-size: 16px;
+}
+
+.search-icon {
+  background-color: #ffd700; /* Yellow background */
+  color: white;
+  border: none;
+  border-radius: 50%; /* Circular shape */
+  width: 40px; /* Adjust size as needed */
+  height: 40px; /* Adjust size as needed */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  font-size: 18px;
+  margin-right: 5px; /* Add some space between button and container edge */
+}
+/* .logo {
+  /* filter: brightness(0) invert(1); */
+
+h1 {
+  font-size: 25px;
+  font-weight: bold;
+  text-align: center;
+  padding-top: 240px;
+  color: white;
+  margin-bottom: 0px;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+p {
+  color: white;
+  text-align: center;
+  font-size: 20px;
+  font-weight: bold;
+  margin-top: 0px;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.hero-buttons {
+  display: flex;
+  padding: 10px 20px;
+  text-decoration: none;
+  color: white; /* Default text color */
+  font-weight: bold;
+  align-items: center;
+  align-content: center;
+  gap: 10px;
+  padding-left: 200px;
+  padding-bottom: 40px;
+
+  transition: background-color 0.3s ease;
+  
+}
+
+/* Specific color styles */
+.partner-with-us {
+  background-color: #6B2D8F; /* A shade of purple */
+  border: 1px solid #6B2D8F;
+  width: 180px;
+  height: 30px;
+  border-radius: 5px;
+  text-align: center;
+  text-decoration: none;
+  color: white; /* Default text color */
+  font-weight: bold;
+  font-size: 18px;
+  padding-top: 10px;
+}
+
+.partner-with-us:hover {
+  background-color: white;
+  color: #6B2D8F;
+}
+
+.explore-programs {
+  background-color: #C0FF33; 
+  color: black; 
+  border: 1px solid #C0FF33;
+  width: 180px;
+  border-radius: 5px;
+  height: 30px;
+  text-align: center;
+  color: white; 
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 18px;
+  padding-top: 10px;
+}
+.explore-programs:hover {
+  background-color: white; 
+  color: #800080;
+}
+
+.hire-talent {
+  background-color: #ffffff;
+  color: rgb(107, 25, 107);
+  border: 1px solid #ccc;
+  width: 150px;
+  border-radius: 5px;
+  height: 30px;
+  text-align: center;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 18px;
+  padding-top: 10px;
+}
+
+.hire-talent:hover {
+  background-color: rgb(11, 11, 43); /* Slightly darker yellow on hover */
+  color: white;
+}
+
+/* Optional: Add hover effects */
+.hero-buttons:hover {
+  opacity: 0.9;
+}
+
+/* Optional: Make the arrow move slightly on hover */
+.hero-buttons:hover::after {
+  transform: translateX(4px);
+}
+
+.partner-with-us::after {
+  content: "→"; /* Inserts the arrow symbol */
+  margin-left: 8px; /* Adds space between the text and the arrow */
+  display: inline-block;
+  transition: transform 0.3s ease; /* Smooth transition for movement */
+}
+
+.explore-programs::after {
+  content: "→"; /* Inserts the arrow symbol */
+  margin-left: 8px; /* Adds space between the text and the arrow */
+  display: inline-block;
+  transition: transform 0.3s ease; /* Smooth transition for movement */
+}
+
+.hire-talent::after {
+  content: "→"; /* Inserts the arrow symbol */
+  margin-left: 8px; /* Adds space between the text and the arrow */
+  display: inline-block;
+  transition: transform 0.3s ease; /* Smooth transition for movement */
+}
+
+.hero-links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.hero {
+  background-size: cover; /* Ensures the image covers the entire section */
+  background-position: center; /* Centers the image */
+  background-repeat: no-repeat; /* Prevents image repetition */
+  min-height: 500px; /* Example height, adjust as needed */
+  display: flex; /* For centering content within the hero */
+  align-items: center;
+  justify-content: center;
+  color: white; /* Example text color for contrast */
+  margin-top: 70px; /*space between the nav and hero section*/
+  margin-bottom: 50px;
+  animation: slide 20s infinite;
+}
+
+/* Fade animation */
+@keyframes slide {
+  0% {
+    background-image: url("https://refactory.academy/wp-content/uploads/2025/08/0G2A8223-2048x1365.jpg");
+  }
+  5% {
+    background-image: url("https://refactory.academy/wp-content/uploads/2025/07/MAL_6484-1024x682.jpeg");
+  }
+  20% {
+    background-image: url("https://refactory.academy/wp-content/uploads/2025/08/MAL_6179-1920x1279.jpeg");
+  }
+  25% {
+    background-image: url("https://refactory.academy/wp-content/uploads/2025/08/MAL_6566-2048x1365.jpeg");
+  }
+  100% {
+    background-image: url("https://refactory.academy/wp-content/uploads/2025/08/MAL_6566-2048x1365.jpeg");
+  }
+}
+
+.content-container {
+  display: flex;
+  grid-template-columns: 1fr 1fr; /* Creates two equal-width columns */
+  justify-content: space-between; /* Distributes space between items */
+  width: 100%;
+  padding-right: 0;
+  padding-left: 10px;
+  align-items: center;
+  gap: 10px;
+}
+
+.content1 {
+  width: 50%;
+}
+
+.content2 {
+  width: 50%;
+}
+/* Optional styling for columns */
+.content1-h2 {
+  color: purple;
+  font-weight: bold;
+  font-size: 20px;
+}
+.content1-h3 {
+  color: rgb(6, 138, 138);
+  font-weight: bold;
+  font-size: 20px;
+}
+.content1-p {
+  color: black;
+  text-align: left;
+}
+
+.courses-container {
+  display: flex;
+  grid-template-columns: 1fr 1fr; /* Creates two equal-width columns */
+  gap: 20px; /* Adds a 20px gap between columns */
+  justify-content: space-between; /* Distributes space between items */
+  width: 100%;
+  padding-right: 0;
+  padding-left: 10px;
+  align-items: center;
+}
+
+.courses-h2 {
+  text-align: center;
+  color: #00bfa5;
+  font-size: 18px;
+  margin-bottom: 0px;
+}
+
+.courses-h3 {
+  font-size: 30px;
+  text-align: center;
+  color: #6B2D8F;
+  font-weight: bolder;
+  margin-top: 0px;
+}
+
+.foundational {
+  width: 40%;
+}
+/* Optional styling for columns */
+.foundational-h2 {
+  color: #6B2D8F;
+  font-weight: bold;
+  font-size: 20px;
+}
+.foundational-p {
+  color: black;
+  font-weight: bold;
+  font-size: 20px;
+  text-align: left;
+}
+
+.apprenticeship {
+  width: 40%;
+}
+/* Optional styling for columns */
+.apprenticeship-h2 {
+  color: #6B2D8F;
+  font-weight: bold;
+  font-size: 20px;
+}
+.apprenticeship-p {
+  color: black;
+  font-weight: bold;
+  font-size: 20px;
+  text-align: left;
+}
+
+.advanced {
+  width: 40%;
+}
+
+.advanced-h2 {
+  color: #6B2D8F;
+  font-weight: bold;
+  font-size: 20px;
+}
+.advanced-p {
+  color: black;
+  font-weight: bold;
+  font-size: 20px;
+  text-align: left;
+}
+
+.courses-buttons {
+  background-color: rgb(212, 212, 58); /* A shade of purple */
+  border: 1px solid #beac4a;
+  width: 300px;
+  height: 100px;
+  border-radius: 5px;
+  text-align: center;
+  text-decoration: none;
+  color: white; /* Default text color */
+  font-size: 18px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.courses-buttons:hover {
+  background-color: rgb(13, 13, 63);
+}
+
+.success-section {
+  background-color: rgb(1, 1, 23);
+  height: 500px;
+}
+.success-container {
+  display: flex;
+  grid-template-columns: 1fr 1fr 1fr; /* Creates three equal-width columns */
+  width: 100%;
+  padding-right: 0;
+  padding-left: 10px;
+  gap: 50px;
+  color: aqua;
+  margin-top: 0px;
+}
+.success-h2 {
+  text-align: right;
+  color: white;
+  padding-right: 150px;
+  padding-top: 50px;
+  font-weight: bold;
+}
+/* Ensure the container is a flexbox that arranges items in a row */
+.success1 {
+  display: flex;
+  padding-top: 0px;
+  /* This defines a space for items to sit within */
+  position: relative; /* Useful if you use absolute positioning later */
+  margin-left: 0px;
+}
+
+/* Style for the first image */
+.success-img1 {
+  transform: rotate(-20deg);
+  /* Use margin for external spacing, not padding-bottom: 500px */
+  margin-right: 10px; /* Space between img1 and img2/text */
+  margin-left: 50px; /* Space from the left edge */
+  margin-top: 0px;
+  /* Remove padding-bottom: 500px; this is almost certainly the main problem */
+  padding-bottom: 0px;
+  /* Add a width to control image size */
+  width: 100%; /* Example size */
+}
+
+/* Style for the second image */
+.success-img2 {
+  transform: rotate(5deg);
+  padding-top: 105px; /* Pushes the image down from the top of the container */
+  padding-right: 300px;
+  padding-bottom: 100px;
+  padding-left: 250px;
+  margin-left: 0px;
+  /* width controls image size */
+  width: 100%; /* Example size */
+  position: absolute;
+}
+
+.success2 {
+  width: 20%;
+  font-size: 50px;
+  font-weight: bold;
+  padding-left: 300px;
+  margin-top: 0px;
+}
+
+.success3 {
+  width: 30%;
+  font-size: 80px;
+  font-weight: bolder;
+  padding-right: 50px;
+  color: #beac4a;
+}
+
+.tenxprogram-container {
+  grid-template-columns: 1fr 1fr;
+  display: grid;
+  width: 100%;
+  padding-left: 20px;
+  margin-bottom: 50px;
+
+  
+}
+
+.tenx-program1 {
+  width: 90%;
+}
+
+.tenxprogram-h2 {
+  color: rgb(59, 59, 147);
+  font-weight: bold;
+  font-size: 20px;
+}
+
+.tenxprogram-h3 {
+  color: rgb(32, 32, 48);
+}
+
+.tenxprogram-p {
+  color: black;
+  text-align: left;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+  font-size: 14px;
+}
+
+                      
+.tenxprogram-button {
+  background-color: rgb(212, 212, 58);
+  border: 1px solid #beac4a;
+  width: 150px;
+  height: 30px;
+  border-radius: 5px;
+  text-align: center;
+  text-decoration: none;
+  color: white;
+  font-size: 18px;
+  padding-top: 10px;
+  margin-top: 50px; /* This will now work */
+  display: block; /* helps margin work properly */
+}
+
+.tenxprogram-button:hover {
+  background-color: rgb(13, 13, 63);
+}
+
+.tenxprogram-button::after {
+  content: "→"; /* Inserts the arrow symbol */
+  margin-left: 8px; /* Adds space between the text and the arrow */
+  display: inline-block;
+  transition: transform 0.3s ease; /* Smooth transition for movement */
+}
+
+
+.tenx-image {
+  width: 30%;
+  padding-top: 20px;
+  
+}
+
+footer {
+  background: #2c1a4d;
+  color: white;
+
+}
+
+/* TOP FOOTER (4 columns) */
+.footer-container {
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+ 
+  padding-bottom: 20px; /* space below columns */
+}
+
+.footer-column1 {
+  width: 30%;
+}
+
+.footer-column1-h2 {
+  padding-left: 50px;
+}
+
+.footer-column1-p {
+  text-align: left;
+  padding-left: 50px;
+}
+
+
+
+.footer-column2 {
+  width: 20%;
+  padding: 0 15px;
+}
+
+.footer-column2-h2 {
+  color: aqua;
+  font-weight: bold;
+  font-size: 20px;
+}
+
+.footer-column2-a a {
+     text-decoration: none;
+  color: white;
+ 
+ 
+}
+
+
+.footer-column3{
+    width: 25%;
+    padding: 0 15px;              
+}
+
+.footer-column3-h2 {
+    color: aqua;
+    font-size: 20px;
+}
+
+.whatsapp a{
+  color: white;
+  text-decoration: none;
+}
+
+.tel a{
+  color: white;
+  text-decoration: none;
+}
+
+.email a{
+  color: white;
+  text-decoration: none;
+}
+
+
+/* Visit us column */
+
+.footer-column4{
+    padding: 0 15px;
+    width: 30%;
+}
+
+
+.footer-column4-h2{
+color: aqua;
+}
+
+.footer-column4-p{
+text-align: left;
+}
+
+
+.location a{
+    color: aqua;
+
+}
+.footer-column ul {
+  list-style: none;
+  color: aqua;
+  padding: 0;
+}
+
+.footer-column a {
+  color: #fff;
+  text-decoration: none;
+  gap: 30px;
+}
+
+.footer-column a:hover {
+  text-decoration: underline;
+}
+
+/* BOTTOM FOOTER (should align below columns) */
+.footer-bottom {
+  width: 90%;
+  margin: 0 auto; /* centers it */
+  padding: 15px 0; /* vertical spacing */
+  text-align: center; /* center copyright */
+  background: purple;
+  color: #bbb;
+  font-size: 14px;
+  margin-top: 20px;
+}
+
+h2 {
+  color: white;
+  font-size: 25px;
+  font-weight: bolder;
+  text-align: left;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+h3 {
+  color: aqua;
+  font-size: 17px;
+  font-weight: bolder;
+  text-align: left;
+  padding-top: 10px;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+.policy {
+  color: rgb(26, 173, 173);
+  font-size: 15px;
+  list-style-type: none;
+  font-weight: bold;
+  text-align: center;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.copyright {
+  padding-bottom: 20px;
+  border-top: solid white;
+  border-radius: 10px;
+}
+
+
+/* Remove default list styles */
+.menu, .menu ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Main menu styling */
+.menu > li {
+  display: inline-block;
+  position: relative;
+  margin-right: 20px;
+}
+
+.menu > li > a {
+  text-decoration: none;
+  color: black;
+  font-size: 18px;
+  padding: 10px 15px;
+  display: block;
+}
+
+/* Dropdown initially hidden */
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  background: #fff;
+  border: 1px solid #ccc;
+  min-width: 150px;
+  z-index: 100;
+}
+
+/* Show dropdown on hover */
+.dropdown:hover .dropdown-menu {
+  display: block;
+}
+
+/* Dropdown items */
+.dropdown-menu li a {
+  display: block;
+  padding: 10px;
+  color: black;
+  text-decoration: none;
+}
+
+.dropdown-menu li a:hover {
+  background: #eee;
+}
